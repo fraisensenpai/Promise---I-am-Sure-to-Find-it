@@ -1,48 +1,44 @@
-# main.py
+from banner import show_banner
+from scanners.username_scan import username_scan
+from scanners.email_scan import email_scan
+from rich.console import Console
+from rich.rule import Rule
 
-import asyncio
-
-from promise.ui import (
-    banner,
-    choose_mode,
-    show_result,
-    checking,
-    summary
-)
-
-from promise.engine import PromiseEngine
-from promise.platforms import PLATFORMS
-
+console = Console()
 
 def main():
-    banner()
+    show_banner()
 
-    username = input("Username > ").strip()
-    if not username:
-        print("Username cannot be empty.")
+    console.print("[1] Username Scan")
+    console.print("[2] Email Scan\n")
+
+    scan_type = console.input("Select scan type > ")
+
+    if scan_type == "1":
+        target = console.input("Username > ")
+
+        console.print(Rule("Scan Mode", style="purple"))
+        console.print("[1] Basic Scan   (fast)")
+        console.print("[2] Detailed Scan   (maximum accuracy)\n")
+
+        mode = console.input("Select mode > ")
+        console.print()
+
+        checked, found = username_scan(target, mode)
+
+    elif scan_type == "2":
+        target = console.input("Email > ")
+        console.print()
+        checked, found = email_scan(target)
+
+    else:
+        console.print("Invalid selection", style="red")
         return
 
-    # Mode sadece UI için (engine kullanmıyor)
-    choose_mode()
-
-    engine = PromiseEngine(username=username)
-
-    found_count = 0
-    total_platforms = len(PLATFORMS)
-
-    async def runner():
-        nonlocal found_count
-
-        async for result in engine.run():
-            checking(result["platform"])
-            show_result(result)
-
-            if result["found"]:
-                found_count += 1
-
-    asyncio.run(runner())
-    summary(found_count, total_platforms)
-
+    console.print(Rule("Scan Complete", style="purple"))
+    console.print(f"Platforms checked: {checked}")
+    console.print(f"Found: {found}")
+    console.print("\nPromise OSINT v2 finished successfully.", style="bold green")
 
 if __name__ == "__main__":
     main()
