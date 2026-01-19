@@ -1,32 +1,30 @@
 PLATFORMS = [
     {
-        "name": "GitHub",
-        "url": "https://github.com/{username}",
-        "error_keywords": ["Not Found"],
-        "status": 200
+        "name": "Reddit",
+        "url": "https://www.reddit.com/user/{username}/",
+        "check": ["content"],
+        "negative_keywords": [
+            "this account may have been banned or the username is incorrect",
+            "sorry, nobody on reddit goes by that name"
+        ]
     },
     {
-        "name": "X (Twitter with old name)",
-        "url": "https://x.com/{username}",
-        "error_keywords": ["This account doesn’t exist"],
-        "status": 200
+        "name": "GitHub",
+        "url": "https://github.com/{username}",
+        "check": ["content"],
+        "negative_keywords": [
+            "page not found · github",
+            "not found"
+        ]
     },
     {
         "name": "Instagram",
         "url": "https://www.instagram.com/{username}/",
-        "error_keywords": ["Sorry, this page isn't available"],
-        "status": 200
-    },
-    {
-        "name": "Reddit",
-        "url": "https://www.reddit.com/user/{username}",
-        "error_keywords": ["page not found"],
-        "status": 200
-    },
-    {
-        "name": "TikTok",
-        "url": "https://www.tiktok.com/@{username}",
-        "error_keywords": ["Couldn't find this account"],
-        "status": 200
+        "check": ["content"],
+        "negative_keywords": [
+            "the link may be broken or the profile may have been removed",
+            "profile isn't available",
+            "sorry, this page isn't available"
+        ]
     }
 ]
